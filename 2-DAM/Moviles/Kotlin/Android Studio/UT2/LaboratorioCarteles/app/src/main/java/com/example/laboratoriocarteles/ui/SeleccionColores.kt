@@ -16,8 +16,6 @@ import com.example.laboratoriocarteles.viewModel.CartelViewModel
 
 @Composable
 fun SelectorColores(viewModel: CartelViewModel) {
-    var selectedIndigo by remember { mutableStateOf(false) }
-    var selectedTerracota by remember { mutableStateOf(false) }
     var selectedIndex by remember { mutableIntStateOf(0) }
     val options = listOf("Indigo", "Terracota")
     options.forEachIndexed { index, string ->
