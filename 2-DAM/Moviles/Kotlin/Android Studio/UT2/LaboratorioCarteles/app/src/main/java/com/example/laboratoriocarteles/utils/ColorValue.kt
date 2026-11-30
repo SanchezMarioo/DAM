@@ -1,5 +1,5 @@
 package com.example.laboratoriocarteles.utils
 
 enum class ColorValue {
-    INDIGO,TERRACOTA
+    INDIGO,TERRACOTA, NO_COLOR
 }

@@ -15,8 +15,8 @@ import com.example.laboratoriocarteles.R
 fun AppTopBar(modifier: Modifier = Modifier, title: String = stringResource(R.string.app_name)) {
     CenterAlignedTopAppBar(
         colors = TopAppBarDefaults.topAppBarColors(
-            containerColor = MaterialTheme.colorScheme.primary,
-            titleContentColor = MaterialTheme.colorScheme.onPrimary,
+            containerColor = MaterialTheme.colorScheme.background,
+            titleContentColor = MaterialTheme.colorScheme.onBackground,
         ),
         title = {
             Text(title)

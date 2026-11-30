@@ -5,6 +5,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import com.example.laboratoriocarteles.pantallas.PantallaPrincipal
+import com.example.laboratoriocarteles.pantallas.Pantallas
 import com.example.laboratoriocarteles.ui.theme.TemaLaboratorio
 
 class MainActivity : ComponentActivity() {
@@ -13,7 +14,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             TemaLaboratorio {
-                PantallaPrincipal()
+                Pantallas()
             }
         }
     }
