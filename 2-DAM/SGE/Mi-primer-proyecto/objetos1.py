@@ -12,6 +12,7 @@ class vegetal():
         f1.write(self.nombre + "-" + self.tipo + "-" +
                  str(self.terrestre)+ "-" +
                  self.reproduccion + "\n")
+        f1.close()
     def getVegetal(self):
         nombre = self.nombre + ".txt"
         f1 = open(nombre, "r")
@@ -39,4 +40,6 @@ class arbol(vegetal):
         f1 = open(nombre, "a")
         f1.write("-" + str(self.caduca))
         f1.close()
-        
+    def __eq__(self, other):
+        return self.caduca == other.caduca
+
