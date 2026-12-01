@@ -50,7 +50,7 @@ class vTerrestre(Vehiculo):
         self.longitud += metros
 
     def mover(self):
-        estado = "rodando"
+        self.estado = "rodando"
 
 
 class vAereo(Vehiculo):
@@ -64,6 +64,7 @@ class vAereo(Vehiculo):
         self.estado = "Volando"
         self.altura = 1000
 
+
 class vAcuatico(Vehiculo):
     def mover(self):
         self.estado = "navegando"
@@ -72,6 +73,41 @@ class vAcuatico(Vehiculo):
 terrestre1 = vTerrestre("camion", True, "parado", 10.50, 75000)
 aereo1 = vAereo("Boeing 747", True, "Parado", 65.70, 100000000, 0)
 acuatico1 = vAcuatico("Barca", False, "Parado", 3.90, 400)
-aereo1.mover()
-print(aereo1.altura)
-print(aereo1.estado)
+
+
+class vHibrido1(vTerrestre, vAcuatico):
+    pass
+
+
+hibrido1 = vHibrido1("anfibio", True, "Parado", 8.15, 125000)
+
+
+class vHibrido2(vAereo, vAcuatico):
+    pass
+
+
+hibrido2 = vHibrido2("hidroavion", True, "Parado", 15.60, 500000, 0)
+
+
+class reproductor:
+    nombre: str
+
+    def __init__(self, nombre):
+        self.nombre = nombre
+
+    def cantar(self):
+        print("Mi carro, me lo robaron…")
+
+
+class turismo(vTerrestre):
+    radio: reproductor
+
+    def __init__(self, nombreOculto, tieneMotor, estado, longitud, precio, radio):
+        super().__init__(nombreOculto, tieneMotor, estado, longitud, precio)
+        self.radio = radio
+
+
+reproduce = reproductor("MxOnda")
+
+turismo1 = turismo("Seat Azteca", True, "parado", 4.40, 23000, reproduce)
+turismo1.radio.cantar()
