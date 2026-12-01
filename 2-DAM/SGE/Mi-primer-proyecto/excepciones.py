@@ -1,18 +1,19 @@
 import math
 
-
 import math
+
+from noEsCadena import noEsCadena
 
 
 def resuelveEcuacion(a: float, b: float, c: float):
-    valor : tuple
+    valor: tuple
     try:
         assert a < 10
         if a == 0:
             print("No es una ecuación de segundo grado (a no puede ser 0).")
             return
 
-        discriminante = b**2 - 4 * a * c
+        discriminante = b ** 2 - 4 * a * c
 
         if discriminante > 0:
             x1 = (-b + math.sqrt(discriminante)) / (2 * a)
@@ -41,8 +42,14 @@ def resuelveEcuacion(a: float, b: float, c: float):
     finally:
         print("Funcion resuelveEcuacionFinalizada")
 
-# Ejemplo de uso (x^2 - 5x + 6 = 0 -> x1 = 3.0, x2 = 2.0)
-resuelveEcuacion(1, 4, -5)
-resuelveEcuacion(1, -8, 16)
-resuelveEcuacion(12, -4, 0)
-resuelveEcuacion(5, "7", 9)
+
+def compruebaCadena(lista: list):
+    for objeto in lista:
+        tipo = type(objeto)
+
+        if tipo != str:
+            raise noEsCadena(objeto)
+
+
+lista = ["lunes", "martes", "miercoles",4,"viernes", "sabado", "domingo"]
+compruebaCadena(lista)

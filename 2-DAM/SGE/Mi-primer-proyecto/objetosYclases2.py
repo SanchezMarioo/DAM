@@ -110,4 +110,3 @@ class turismo(vTerrestre):
 reproduce = reproductor("MxOnda")
 
 turismo1 = turismo("Seat Azteca", True, "parado", 4.40, 23000, reproduce)
-turismo1.radio.cantar()

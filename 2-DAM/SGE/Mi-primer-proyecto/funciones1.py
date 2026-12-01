@@ -14,7 +14,7 @@ def area(altura, base=8):
 def suma(*args):
     total = 0
     for i in args:
-        total += i
+        total = total + i
     return total
 
 
@@ -34,9 +34,5 @@ def repetir(texto, /, *, repeticiones):
 
 def funcion(funcion1,funcion2):
     funcion1
-    print(funcion2)
 
-funcion(mayor(2,5), peque(salon=25, cocina=12, bano=6, dormitorio=15))
 
-help(mayor)
-help(area)
