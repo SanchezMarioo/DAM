@@ -30,6 +30,5 @@ fun SelectorColores(viewModel: CartelViewModel) {
         0 -> viewModel.cambiarColor(ColorValue.INDIGO)
         1 -> viewModel.cambiarColor(ColorValue.TERRACOTA)
         else -> viewModel.cambiarColor(ColorValue.NO_COLOR)
-
     }
 }

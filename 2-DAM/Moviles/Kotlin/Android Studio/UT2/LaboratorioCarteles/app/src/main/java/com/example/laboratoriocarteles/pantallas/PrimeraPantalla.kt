@@ -75,6 +75,7 @@ fun PantallaPrincipal(viewModel: CartelViewModel) {
                 value = viewModel.uiState.nombreValor,
                 onValueChange = {
                     viewModel.cambiarNombre(nombre = it)
+
                 },
                 label = { Text("Introduce el nombre") },
                 modifier = Modifier.padding(vertical = 4.dp)
@@ -105,49 +106,9 @@ fun PantallaPrincipal(viewModel: CartelViewModel) {
                     }
                 )
             }
+            CartelPrincipal(viewModel)
             Spacer(modifier = Modifier.height(6.dp))
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(200.dp)
-                    .clip(RoundedCornerShape(24.dp))
-                    .border(
-                        width = 2.dp,
-                        color = Color.Transparent,
-                        shape = RoundedCornerShape(24.dp)
-                    )
-            ) {
-                Image(
-                    painter = painterResource(viewModel.uiState.imagen),
-                    contentDescription = null,
-                    modifier = Modifier.fillMaxSize(),
-                    contentScale = ContentScale.Crop
-                )
-                Column(Modifier.padding(16.dp)) {
-                    Text(
-                        text = "AGENDA DEL CENTRO",
-                        color = Color.White
-                    )
-                    Text(
-                        text = viewModel.uiState.nombreValor,
-                        color = Color.White,
-                        fontSize = 20.sp,
-                        fontWeight = FontWeight.Bold
-                    )
-                    if (viewModel.uiState.elegirFecha) Text(
-                        text = viewModel.uiState.fecha.format(
-                            DateTimeFormatter.ofLocalizedDate(
-                                FormatStyle.SHORT
-                            )
-                        ),
-                        color = Color.White,
-                        fontSize = 14.sp,
 
-                        )
-
-                }
-
-            }
             Spacer(Modifier.height(8.dp))
             Button(onClick = {
                 viewModel.cambiarPantalla(PantallaValues.PANTALLA_SECUNDARIA)
