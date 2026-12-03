@@ -20,7 +20,7 @@ public class Jugador {
     @JoinColumn(name = "equipo_id", nullable = false) // columna de la clave ajena
     private Equipo equipo;
 
-    public Jugador(String nombre, String posicion, Integer dorsal, Integer goles, Equipo equipo) {
+    public Jugador(String nombre, String posicion, int dorsal, int goles) {
         this.nombre = nombre;
         this.posicion = posicion;
         this.dorsal = dorsal;

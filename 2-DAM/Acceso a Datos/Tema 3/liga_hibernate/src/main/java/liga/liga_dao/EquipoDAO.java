@@ -4,10 +4,78 @@
  */
 package liga.liga_dao;
 
+import liga.liga_hibernate.modelo.Equipo;
+import liga.liga_hibernate.modelo.Jugador;
+import liga.liga_hibernate.util.HibernateUtil;
+import org.hibernate.Session;
+import org.hibernate.Transaction;
+
 /**
  *
  * @author mario.sanper.2
  */
 public class EquipoDAO {
-    
+
+    public void insertar(Equipo e) {
+        Session s = HibernateUtil.getSessionFactory().openSession();
+        Transaction tx = null;
+        try {
+            tx = s.beginTransaction();
+            s.persist(e); // cascade: guarda también los jugadores
+            tx.commit();
+            System.out.println("Guardado: " + e);
+        } catch (Exception ex) {
+            if (tx != null) {
+                tx.rollback(); // deshace TODO lo de la transacción
+            }
+            System.out.println("ROLLBACK al guardar " + e.getNombre() + ": " + ex.getMessage());
+        } finally {
+            s.close();
+        }
+    }
+
+    public void traspasar(int idJugador, int idEquipoNuevo) {
+        Session s = HibernateUtil.getSessionFactory().openSession();
+        Transaction tx = null;
+        try {
+            tx = s.beginTransaction();
+            Jugador j = s.get(Jugador.class, idJugador);
+            Equipo nuevo = s.get(Equipo.class, idEquipoNuevo);
+            if (j == null || nuevo == null) {
+                throw new IllegalArgumentException("no existe el jugador o el equipo");
+            }
+            j.setEquipo(nuevo); // sin merge: j está dentro de la sesión
+            tx.commit(); // Hibernate ve el cambio y hace el UPDATE
+            System.out.println("Traspaso hecho: " + j);
+        } catch (Exception ex) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            System.out.println("ROLLBACK del traspaso: " + ex.getMessage());
+        } finally {
+            s.close();
+        }
+    }
+
+    public void borrar(int idEquipo) {
+        Session s = HibernateUtil.getSessionFactory().openSession();
+        Transaction tx = null;
+        try {
+            tx = s.beginTransaction();
+            Equipo e = s.get(Equipo.class, idEquipo);
+            if (e == null) {
+                throw new IllegalArgumentException("no existe el equipo " + idEquipo);
+            }
+            s.remove(e); // cascade: borra antes sus jugadores
+            tx.commit();
+            System.out.println("Borrado: " + e);
+        } catch (Exception ex) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            System.out.println("ROLLBACK del borrado: " + ex.getMessage());
+        } finally {
+            s.close();
+        }
+    }
 }
