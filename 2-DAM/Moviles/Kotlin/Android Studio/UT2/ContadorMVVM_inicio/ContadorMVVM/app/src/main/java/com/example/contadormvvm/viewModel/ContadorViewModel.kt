@@ -8,31 +8,42 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import com.example.contadormvvm.utils.MAXIMO
 import com.example.contadormvvm.utils.MINIMO
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
 
 class ContadorViewModel : ViewModel() {
 
-    var uiState by mutableStateOf(ContadorUIState())
+    private val _uiState = MutableStateFlow(ContadorUIState())
+    val uiState : StateFlow<ContadorUIState> = _uiState.asStateFlow()
     fun incrementar(){
-        if(uiState.contador < MAXIMO) {
-            uiState = uiState.copy(
-                contador = uiState.contador + 1,
-                movimientos = uiState.movimientos + 1
-
-            )
-
+        _uiState.update {
+            if(it.contador < MAXIMO){
+                it.copy(
+                    contador = it.contador + 1,
+                    movimientos = it.movimientos + 1
+                )
+            } else{
+                it
+            }
         }
 
     }
     fun decrememtar(){
-        if(uiState.contador > MINIMO){
-            uiState = uiState.copy(
-                contador = uiState.contador - 1,
-                movimientos = uiState.movimientos + 1
-
-            )
+        // La lamba siempre devuelve un valor de tipo Unit
+        _uiState.update {
+            if(it.contador > MINIMO){
+                it.copy(
+                    contador = it.contador - 1,
+                    movimientos = it.movimientos + 1
+                )
+            } else{
+                it
+            }
         }
     }
     fun reinciar(){
-        uiState = ContadorUIState() // Reinciamos a los valores inciales
+        _uiState.value = ContadorUIState() // Reinciamos a los valores inciales
     }
 }

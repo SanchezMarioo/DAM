@@ -1,8 +1,11 @@
+
+import java.awt.event.ActionListener;
+import javax.swing.JButton;
+
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
-
 /**
  *
  * @author mario.sanper.2
@@ -14,6 +17,8 @@ public class CalculadorMain extends javax.swing.JFrame {
      */
     public CalculadorMain() {
         initComponents();
+        configurarBotonesNumeros();
+        alPulsarOperaciones();
     }
 
     /**
@@ -43,14 +48,20 @@ public class CalculadorMain extends javax.swing.JFrame {
         jButton16 = new javax.swing.JButton();
         jButton21 = new javax.swing.JButton();
         jButton27 = new javax.swing.JButton();
+        jButton5 = new javax.swing.JButton();
+        jButton7 = new javax.swing.JButton();
+        jButton8 = new javax.swing.JButton();
+        txtResultado = new javax.swing.JFormattedTextField();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
 
         java.awt.GridBagLayout jPanel2Layout = new java.awt.GridBagLayout();
         jPanel2Layout.columnWeights = new double[] {1.0, 1.0, 1.0, 1.0};
         jPanel2Layout.rowWeights = new double[] {1.0, 1.0, 1.0, 1.0, 2.0};
         jPanel2.setLayout(jPanel2Layout);
 
+        jButton17.setBackground(new java.awt.Color(204, 204, 204));
         jButton17.setText("2");
         jButton17.setMargin(null);
         gridBagConstraints = new java.awt.GridBagConstraints();
@@ -61,6 +72,7 @@ public class CalculadorMain extends javax.swing.JFrame {
         gridBagConstraints.insets = new java.awt.Insets(2, 2, 2, 3);
         jPanel2.add(jButton17, gridBagConstraints);
 
+        jButton18.setBackground(new java.awt.Color(204, 204, 204));
         jButton18.setText("3");
         jButton18.setMargin(null);
         gridBagConstraints = new java.awt.GridBagConstraints();
@@ -71,7 +83,9 @@ public class CalculadorMain extends javax.swing.JFrame {
         gridBagConstraints.insets = new java.awt.Insets(2, 2, 2, 3);
         jPanel2.add(jButton18, gridBagConstraints);
 
+        jButton20.setBackground(new java.awt.Color(204, 204, 204));
         jButton20.setText("4");
+        jButton20.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         jButton20.setMargin(null);
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
@@ -81,6 +95,7 @@ public class CalculadorMain extends javax.swing.JFrame {
         gridBagConstraints.insets = new java.awt.Insets(2, 2, 2, 3);
         jPanel2.add(jButton20, gridBagConstraints);
 
+        jButton22.setBackground(new java.awt.Color(204, 204, 204));
         jButton22.setText("5");
         jButton22.setMargin(null);
         jButton22.addActionListener(new java.awt.event.ActionListener() {
@@ -96,7 +111,9 @@ public class CalculadorMain extends javax.swing.JFrame {
         gridBagConstraints.insets = new java.awt.Insets(2, 2, 2, 3);
         jPanel2.add(jButton22, gridBagConstraints);
 
+        jButton23.setBackground(new java.awt.Color(204, 204, 204));
         jButton23.setText("6");
+        jButton23.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         jButton23.setMargin(null);
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 2;
@@ -106,7 +123,9 @@ public class CalculadorMain extends javax.swing.JFrame {
         gridBagConstraints.insets = new java.awt.Insets(2, 2, 2, 3);
         jPanel2.add(jButton23, gridBagConstraints);
 
+        jButton24.setBackground(new java.awt.Color(204, 204, 204));
         jButton24.setText("7");
+        jButton24.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         jButton24.setMargin(null);
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
@@ -116,6 +135,7 @@ public class CalculadorMain extends javax.swing.JFrame {
         gridBagConstraints.insets = new java.awt.Insets(2, 2, 2, 3);
         jPanel2.add(jButton24, gridBagConstraints);
 
+        jButton25.setBackground(new java.awt.Color(204, 204, 204));
         jButton25.setText("8");
         jButton25.setMargin(null);
         gridBagConstraints = new java.awt.GridBagConstraints();
@@ -126,6 +146,7 @@ public class CalculadorMain extends javax.swing.JFrame {
         gridBagConstraints.insets = new java.awt.Insets(2, 2, 2, 3);
         jPanel2.add(jButton25, gridBagConstraints);
 
+        jButton26.setBackground(new java.awt.Color(204, 204, 204));
         jButton26.setText("9");
         jButton26.setMargin(null);
         gridBagConstraints = new java.awt.GridBagConstraints();
@@ -136,27 +157,30 @@ public class CalculadorMain extends javax.swing.JFrame {
         gridBagConstraints.insets = new java.awt.Insets(2, 2, 2, 3);
         jPanel2.add(jButton26, gridBagConstraints);
 
+        jButton1.setBackground(new java.awt.Color(255, 153, 51));
         jButton1.setText("/");
         jButton1.setMargin(null);
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 3;
+        gridBagConstraints.gridy = 0;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
+        gridBagConstraints.ipady = 10;
+        gridBagConstraints.insets = new java.awt.Insets(2, 2, 2, 3);
+        jPanel2.add(jButton1, gridBagConstraints);
+
+        jButton2.setBackground(new java.awt.Color(255, 153, 51));
+        jButton2.setText("*");
+        jButton2.setMargin(null);
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 3;
         gridBagConstraints.gridy = 1;
         gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
         gridBagConstraints.ipady = 10;
         gridBagConstraints.insets = new java.awt.Insets(2, 2, 2, 3);
-        jPanel2.add(jButton1, gridBagConstraints);
-
-        jButton2.setText("*");
-        jButton2.setMargin(null);
-        gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 3;
-        gridBagConstraints.gridy = 2;
-        gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
-        gridBagConstraints.ipady = 10;
-        gridBagConstraints.insets = new java.awt.Insets(2, 2, 2, 3);
         jPanel2.add(jButton2, gridBagConstraints);
 
-        jButton3.setText("-");
+        jButton3.setBackground(new java.awt.Color(255, 153, 51));
+        jButton3.setText("+");
         jButton3.setMargin(null);
         jButton3.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -167,10 +191,10 @@ public class CalculadorMain extends javax.swing.JFrame {
         gridBagConstraints.gridx = 3;
         gridBagConstraints.gridy = 3;
         gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
-        gridBagConstraints.ipady = 10;
         gridBagConstraints.insets = new java.awt.Insets(2, 2, 2, 3);
         jPanel2.add(jButton3, gridBagConstraints);
 
+        jButton4.setBackground(new java.awt.Color(255, 153, 51));
         jButton4.setText("=");
         jButton4.setMargin(null);
         jButton4.addActionListener(new java.awt.event.ActionListener() {
@@ -185,6 +209,7 @@ public class CalculadorMain extends javax.swing.JFrame {
         gridBagConstraints.insets = new java.awt.Insets(2, 2, 2, 3);
         jPanel2.add(jButton4, gridBagConstraints);
 
+        jButton19.setBackground(new java.awt.Color(204, 204, 204));
         jButton19.setText("1");
         jButton19.setMargin(null);
         gridBagConstraints = new java.awt.GridBagConstraints();
@@ -195,7 +220,9 @@ public class CalculadorMain extends javax.swing.JFrame {
         gridBagConstraints.insets = new java.awt.Insets(2, 2, 2, 3);
         jPanel2.add(jButton19, gridBagConstraints);
 
+        jButton16.setBackground(new java.awt.Color(204, 204, 204));
         jButton16.setText("0");
+        jButton16.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         jButton16.setMargin(null);
         jButton16.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -209,8 +236,14 @@ public class CalculadorMain extends javax.swing.JFrame {
         gridBagConstraints.insets = new java.awt.Insets(2, 2, 2, 2);
         jPanel2.add(jButton16, gridBagConstraints);
 
+        jButton21.setBackground(new java.awt.Color(204, 204, 204));
         jButton21.setText("C");
         jButton21.setMargin(null);
+        jButton21.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton21ActionPerformed(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 4;
@@ -218,6 +251,7 @@ public class CalculadorMain extends javax.swing.JFrame {
         gridBagConstraints.insets = new java.awt.Insets(2, 2, 2, 2);
         jPanel2.add(jButton21, gridBagConstraints);
 
+        jButton27.setBackground(new java.awt.Color(204, 204, 204));
         jButton27.setText(",");
         jButton27.setMargin(null);
         gridBagConstraints = new java.awt.GridBagConstraints();
@@ -227,21 +261,63 @@ public class CalculadorMain extends javax.swing.JFrame {
         gridBagConstraints.insets = new java.awt.Insets(2, 2, 2, 2);
         jPanel2.add(jButton27, gridBagConstraints);
 
+        jButton5.setText("CE");
+        jButton5.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton5ActionPerformed(evt);
+            }
+        });
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 0;
+        gridBagConstraints.gridwidth = 2;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
+        gridBagConstraints.insets = new java.awt.Insets(2, 2, 2, 3);
+        jPanel2.add(jButton5, gridBagConstraints);
+
+        jButton7.setText("%");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
+        gridBagConstraints.insets = new java.awt.Insets(2, 2, 2, 3);
+        jPanel2.add(jButton7, gridBagConstraints);
+
+        jButton8.setBackground(new java.awt.Color(255, 153, 51));
+        jButton8.setText("-");
+        jButton8.setMargin(null);
+        jButton8.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton8ActionPerformed(evt);
+            }
+        });
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 3;
+        gridBagConstraints.gridy = 2;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
+        gridBagConstraints.ipady = 10;
+        gridBagConstraints.insets = new java.awt.Insets(2, 2, 2, 3);
+        jPanel2.add(jButton8, gridBagConstraints);
+
+        txtResultado.setFormatterFactory(new javax.swing.text.DefaultFormatterFactory(new javax.swing.text.NumberFormatter()));
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addContainerGap(61, Short.MAX_VALUE)
-                .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, 324, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(56, 56, 56))
+            .addGroup(layout.createSequentialGroup()
+                .addGap(51, 51, 51)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(txtResultado, javax.swing.GroupLayout.PREFERRED_SIZE, 321, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, 324, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(66, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, 342, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(15, Short.MAX_VALUE))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addContainerGap(18, Short.MAX_VALUE)
+                .addComponent(txtResultado, javax.swing.GroupLayout.PREFERRED_SIZE, 68, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, 336, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(30, 30, 30))
         );
 
         pack();
@@ -262,6 +338,74 @@ public class CalculadorMain extends javax.swing.JFrame {
     private void jButton16ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton16ActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_jButton16ActionPerformed
+
+    private void jButton8ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton8ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jButton8ActionPerformed
+
+    private void jButton21ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton21ActionPerformed
+        // TODO add your handling code here:
+
+        String numero = txtResultado.getText();
+        if (numero.length() != 0) {
+            txtResultado.setText(numero.substring(0, numero.length() - 1));
+
+        }
+
+    }//GEN-LAST:event_jButton21ActionPerformed
+
+    private void jButton5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton5ActionPerformed
+        // TODO add your handling code here:
+        txtResultado.setText("");
+
+    }//GEN-LAST:event_jButton5ActionPerformed
+    private void configurarBotonesNumeros() {
+        javax.swing.JButton[] botonesNumeros = {
+            jButton16, // 0
+            jButton19, // 1
+            jButton17, // 2
+            jButton18, // 3
+            jButton20, // 4
+            jButton22, // 5
+            jButton23, // 6
+            jButton24, // 7
+            jButton25, // 8
+            jButton26, // 9
+            // Operaciones
+
+        };
+
+        java.awt.event.ActionListener listenerNumero = evt -> {
+            javax.swing.JButton botonPulsado = (javax.swing.JButton) evt.getSource();
+            String numero = botonPulsado.getText();
+            txtResultado.setText(txtResultado.getText() + numero);
+        };
+
+        for (javax.swing.JButton boton : botonesNumeros) {
+            boton.addActionListener(listenerNumero);
+        }
+    }
+
+    public void alPulsarOperaciones() {
+        String numero = txtResultado.getText();
+        
+        javax.swing.JButton[] lista = {
+            jButton1,
+            jButton2,
+            jButton3,
+            jButton4,
+            jButton8
+        };
+        java.awt.event.ActionListener listenerNumero = evt -> {
+            txtResultado.setText("");
+            javax.swing.JButton botonPulsado = (javax.swing.JButton) evt.getSource();
+            txtResultado.setText(botonPulsado.getText());
+        };
+        for (javax.swing.JButton boton : lista) {
+            boton.addActionListener(listenerNumero);
+        }
+    }
+    
 
     /**
      * @param args the command line arguments
@@ -291,7 +435,7 @@ public class CalculadorMain extends javax.swing.JFrame {
         //</editor-fold>
 
         /* Create and display the form */
-        java.awt.EventQueue.invokeLater(new Runnable() {
+        java.awt.EventQueue.invokeLater(new Runnable(){
             public void run() {
                 new CalculadorMain().setVisible(true);
             }
@@ -315,6 +459,10 @@ public class CalculadorMain extends javax.swing.JFrame {
     private javax.swing.JButton jButton27;
     private javax.swing.JButton jButton3;
     private javax.swing.JButton jButton4;
+    private javax.swing.JButton jButton5;
+    private javax.swing.JButton jButton7;
+    private javax.swing.JButton jButton8;
     private javax.swing.JPanel jPanel2;
+    private javax.swing.JFormattedTextField txtResultado;
     // End of variables declaration//GEN-END:variables
 }

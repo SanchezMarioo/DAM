@@ -35,6 +35,7 @@ class FiltroViewModel : ViewModel() {
 
     fun filtrar() {
         val objetosFiltrados =
+
             if (uiState.filtro != Filtro.TODOS) {
                 uiState.listaObjetos.filter { it.categoria == uiState.filtro }
             } else {

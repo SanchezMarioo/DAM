@@ -27,9 +27,10 @@ fun Contador(
     onDecrementar: () -> Unit,
     onReinciar: () -> Unit,
 ) {
+
     Box() {
         Text(
-            "$movimientos",
+            "${estado.movimientos}",
             modifier = Modifier
                 .padding(8.dp)
                 .align(Alignment.TopEnd)
@@ -40,14 +41,13 @@ fun Contador(
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Text(
-                text = "Contador $contador",
-                style = MaterialTheme.typography.headlineMedium
+                text = "Contador ${estado.contador}",
             )
             Spacer(modifier = Modifier.height(24.dp))
-            Button(onIncrementar, enabled = contador < MAXIMO) {
+            Button(onIncrementar, enabled = estado.movimientos < MAXIMO) {
                 Text("Incrementar")
             }
-            Button(onDecrementar, enabled = contador > MINIMO) {
+            Button(onDecrementar, enabled = estado.movimientos > MINIMO) {
                 Text("Decrementar")
             }
             Button(onReinciar) {

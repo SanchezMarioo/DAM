@@ -40,7 +40,6 @@ public class PruebaTransacciones {
         dao.borrar(zamora.getId());
         System.out.println("Equipos tras borrar: " + c.contarEquipos());
         HibernateUtil.cerrar();
-// (sigue en la diapositiva siguiente)
     }
 
 }
