@@ -9,5 +9,7 @@ def mezclar(*args):
 
 
 invertir = lambda x: x[::-1]
-#ordenar = lambda y: list((y.sort()))
+ordenar = lambda tupla: tuple(sorted(tupla))
+
+print(ordenar((4, 1, 5, 2, 3)))
 

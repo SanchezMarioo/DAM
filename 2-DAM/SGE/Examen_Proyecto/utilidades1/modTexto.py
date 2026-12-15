@@ -1,0 +1,1 @@
+def soloLetras(list : list):

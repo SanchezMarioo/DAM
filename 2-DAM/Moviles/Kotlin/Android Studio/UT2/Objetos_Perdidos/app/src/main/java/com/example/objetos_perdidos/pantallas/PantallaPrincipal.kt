@@ -19,28 +19,27 @@ import com.example.objetos_perdidos.viewModel.FiltroViewModel
 
 @Composable
 fun PantallaPrincipal(viewModel: FiltroViewModel = viewModel()) {
-    Scaffold(topBar = { AppTopBar() } ) {
-        it ->    LazyColumn(modifier = Modifier.padding(paddingValues = it)) {
-        item {
-            SelectorCategorias(viewModel.uiState.filtro, { viewModel.alCambiar(it) })
-        }
-        if(viewModel.uiState.listaObjetoFiltrados.isNotEmpty()){
-            viewModel.uiState.listaObjetoFiltrados.forEach { objeto ->
-                item {
-                    TarjetaObjeto(objeto)
-                }
-            }
-        } else{
+    Scaffold(topBar = { AppTopBar() }) { it ->
+        LazyColumn(modifier = Modifier.padding(paddingValues = it)) {
             item {
-                Text("No hay objetos disponibles")
-                Button({ viewModel.alCambiar(estado = Filtro.TODOS) }) {
-                    Text("Volver a la pantalla incial")
+                SelectorCategorias(viewModel.uiState.filtro, { viewModel.alCambiar(it) })
+            }
+            if (viewModel.uiState.listaObjetoFiltrados.isNotEmpty()) {
+                viewModel.uiState.listaObjetoFiltrados.forEach { objeto ->
+                    item {
+                        TarjetaObjeto(objeto)
+                    }
+                }
+            } else {
+                item {
+                    Text("No hay objetos disponibles")
+                    Button({ viewModel.alCambiar(estado = Filtro.TODOS) }) {
+                        Text("Volver a la pantalla incial")
+                    }
                 }
             }
+
         }
-
-    }
-
 
 
     }
