@@ -22,7 +22,7 @@ import com.example.hucha.ui.theme.VerdeClaro
 import com.example.hucha.ui.theme.VerdeOscuro
 
 @Composable
-fun CerditoCard(objetivo : Double, dineroAhorrado : Double, progreso : Float) {
+fun CerditoCard(objetivo : Int, dineroAhorrado : Int, progreso : Float) {
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -41,7 +41,7 @@ fun CerditoCard(objetivo : Double, dineroAhorrado : Double, progreso : Float) {
         Text("$dineroAhorrado€", color = VerdeOscuro, fontSize = 22.sp)
         Text("Objetivo $objetivo€", color = VerdeOscuro, fontSize = 13.sp)
         LinearProgressIndicator(progress = { progreso }, modifier = Modifier.fillMaxWidth())
-        Text("${progreso * 100.toInt()}% conseguido", color = VerdeOscuro, fontSize = 13.sp)
+        Text("${progreso * 100}% conseguido", color = VerdeOscuro, fontSize = 13.sp)
         if(dineroAhorrado < objetivo) Text("Te faltan ${objetivo - dineroAhorrado}€ para conseguirlo", color = VerdeOscuro, fontSize = 13.sp)
         else Text("¡Enhorabuena! Has alcanzado el objetivo", fontSize = 13.sp)
     }

@@ -1,79 +1,54 @@
 package com.example.hucha.viewmodel
 
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.example.hucha.datos.HuchaDataStore
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
-
-data class AhorroUIState(
-    val dineroAhorrado: Double = 0.0,
-    val objetivoAhorro: Double = 100.0,
-    val porcentaje: Float = 0.00f,
-    val ingresos: Int = 0
-)
+import kotlinx.coroutines.launch
 
 
-class AhorroViewModel : ViewModel() {
-    private val _uiState = MutableStateFlow(AhorroUIState())
-    val uiState: StateFlow<AhorroUIState> = _uiState.asStateFlow()
+class AhorroViewModel(
+    private val almacen : HuchaDataStore
+) : ViewModel() {
+    val uiState : StateFlow<HuchaUiState> =
+        almacen.datos.stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.Eagerly,
+            initialValue = HuchaUiState()
+        )
 
-    fun ingresarDinero(dinero: Double) {
-        val estado = _uiState.value
 
-        _uiState.update { estadoActual ->
-            estadoActual.copy(dineroAhorrado = estadoActual.dineroAhorrado + dinero)
-
+    fun ingresarDinero(dinero: Int) {
+        viewModelScope.launch {
+            almacen.ingresar(dinero)
         }
-        añadirIngresos()
-        actualizarBarraProgreso(calcularBarraAhorro())
 
 
     }
 
     fun cambiarObjetivoAhorro(objetivo: Double) {
-        _uiState.update { estadoActual ->
-            estadoActual.copy(objetivoAhorro = objetivo)
+        viewModelScope.launch {
+            almacen.cambiarObjetivo(objetivo)
         }
-        actualizarBarraProgreso(calcularBarraAhorro())
 
     }
 
     fun retirarDinero(dinero: Double) {
-        _uiState.update { estadoActual ->
-            estadoActual.copy(dineroAhorrado = estadoActual.dineroAhorrado - dinero)
-
-        }
-        actualizarBarraProgreso(calcularBarraAhorro())
+       viewModelScope.launch {
+           almacen.vaciarHucha()
+       }
 
     }
 
     fun limpiarHucha() {
-        _uiState.update { estadoActual ->
-            estadoActual.copy(dineroAhorrado = 0.0)
+        viewModelScope.launch {
+            almacen.vaciarHucha()
         }
-        actualizarBarraProgreso(calcularBarraAhorro())
 
     }
-
-    fun actualizarBarraProgreso(porcentaje: Float) {
-        _uiState.update { estadoActual ->
-            estadoActual.copy(porcentaje = porcentaje)
-        }
-    }
-
-    fun añadirIngresos() {
-        val estado = _uiState.value
-        val movimientosActu = estado.ingresos + 1
-        _uiState.update { estadoActual ->
-            estadoActual.copy(ingresos = movimientosActu)
-        }
-        actualizarBarraProgreso(calcularBarraAhorro())
-    }
-
-    fun calcularBarraAhorro(): Float {
-        val estado = _uiState.value
-        return (estado.dineroAhorrado / estado.objetivoAhorro).toFloat()
-    }
-
 }
