@@ -1,6 +1,7 @@
 
 import java.awt.Component;
 import javax.swing.JCheckBox;
+import javax.swing.JComboBox;
 import javax.swing.JRadioButton;
 import javax.swing.JOptionPane;
 
@@ -255,7 +256,7 @@ public class Ventana extends javax.swing.JFrame {
     private void mostrarBtn1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mostrarBtn1ActionPerformed
         // TODO add your handling code here:
         for (Component c : jPanel2.getComponents()) {
-            
+
             if (c instanceof JRadioButton radioButton && radioButton.isSelected()) {
                 System.out.println(radioButton.getActionCommand());
                 mostrarJOptionPaneSimple(radioButton.getActionCommand());
@@ -266,6 +267,7 @@ public class Ventana extends javax.swing.JFrame {
 
     public void mostrarJOptionPaneSimple(String variable) {
         javax.swing.Icon icon = new javax.swing.ImageIcon("img/ig.png");
+        String[] opciones = {"Opción 1", "Opción 2", "Opción 3", "Opción 4"};
         switch (variable) {
             case "iconoMensaje" ->
                 JOptionPane.showMessageDialog(this, "Eggs are not supposed to be green.");
@@ -297,12 +299,62 @@ public class Ventana extends javax.swing.JFrame {
                         icon
                 );
             case "yesNo" -> {
-                JOptionPane optionPane = new JOptionPane(
-                        "The only way to close this dialog is by\n"
-                        + "pressing one of the following buttons.\n"
-                        + "Do you understand?",
+                System.out.println("yesNo");
+                JOptionPane.showConfirmDialog(
+                        this,
+                        "The only way to close this dialog is by\npressing one of the following buttons.\nDo you understand?",
+                        "Title",
+                        JOptionPane.YES_NO_OPTION
+                );
+            }
+            case "okCancel" -> {
+                JOptionPane.showConfirmDialog(
+                        this,
+                        "The only way to close this dialog is by\npressing one of the following buttons.\nDo you understand?",
+                        "Title",
+                        JOptionPane.OK_CANCEL_OPTION
+                );
+            }
+            case "yesNoCancel" -> {
+                JOptionPane.showConfirmDialog(
+                        this,
+                        "The only way to close this dialog is by\npressing one of the following buttons.\nDo you understand?",
+                        "Title",
+                        JOptionPane.YES_NO_CANCEL_OPTION
+                );
+            }
+            case "cuatroOpciones" -> {
+                JOptionPane.showOptionDialog(
+                        this,
+                        "The only way to close this dialog is by\npressing one of the following buttons.\nDo you understand?",
+                        "Title",
+                        JOptionPane.DEFAULT_OPTION,
                         JOptionPane.QUESTION_MESSAGE,
-                        JOptionPane.YES_NO_OPTION);
+                        null,
+                        opciones,
+                        opciones[0]
+                );
+            }
+            case "textoPrueba" -> {
+                Object[] possibilities = {"ham", "spam", "yam"};
+                String s = (String) JOptionPane.showInputDialog(
+                        this,
+                        "Complete the sentence:\n"
+                        + "\"Green eggs and...\"",
+                        "Customized Dialog",
+                        JOptionPane.PLAIN_MESSAGE,
+                        icon,
+                        possibilities,
+                        "ham");
+            }
+            case "complejoCombo" -> {
+                String[] opciones2 = {"Opción 1", "Opción 2", "Opción 3", "Opción 4"};
+                JComboBox<String> combo = new JComboBox<>(opciones2);
+                 
+
+                JOptionPane.showMessageDialog(null, combo, "Título", JOptionPane.QUESTION_MESSAGE);
+
+                String resultado = (String) combo.getSelectedItem();
             }
         }
     }
