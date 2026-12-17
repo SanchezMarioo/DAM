@@ -30,31 +30,32 @@ class MascotaDataStore(context: Context) {
     }
     suspend fun alimentar(){
 
-        dataStore.edit { alimentarMascota ->
-            MascotaUIState(
-                hambre = alimentarMascota[CLAVE_HAMBRE]?.minus(25) ?: 0,
-                felicidad = alimentarMascota[CLAVE_FELICIDAD]?.minus(10)?:0
-
-            )
+        dataStore.edit { prefs ->
+            val hambreActual = prefs[CLAVE_HAMBRE] ?: HAMBRE_INCIAL
+            val felicidadActual = prefs[CLAVE_FELICIDAD] ?: FELICIDAD_INCIAL
+            prefs[CLAVE_HAMBRE] = (hambreActual - 25).coerceIn(0, 100)
+            prefs[CLAVE_FELICIDAD] = (felicidadActual - 10).coerceIn(0, 100) // o +10 si quieres que suba
         }
     }
     suspend fun jugar(){
 
-        dataStore.edit { jugarMascota ->
-            MascotaUIState(
-                hambre = (jugarMascota[CLAVE_HAMBRE]?.plus(10)) ?: 0,
-                felicidad = (jugarMascota[CLAVE_FELICIDAD]?.plus(15)) ?: 0,
-                energia = (jugarMascota[CLAVE_ENERGIA] ?.minus(20)?:0)
-            )
+        dataStore.edit { prefs ->
+            val hambreActual = prefs[CLAVE_HAMBRE] ?: HAMBRE_INCIAL
+            val felicidadActual = prefs[CLAVE_FELICIDAD] ?: FELICIDAD_INCIAL
+            val energiaActual = prefs[CLAVE_ENERGIA] ?: ENERGIA_INCIAL
+            prefs[CLAVE_HAMBRE] = (hambreActual + 10).coerceIn(0, 100)
+            prefs[CLAVE_FELICIDAD] = (felicidadActual + 15).coerceIn(0, 100)
+            prefs[CLAVE_ENERGIA] = (energiaActual - 20).coerceIn(0, 100)
         }
     }
     suspend fun dormir(){
-        dataStore.edit { dormirMascota ->
-            MascotaUIState(
-                hambre = (dormirMascota[CLAVE_HAMBRE]?.plus(10)) ?: 0,
-                felicidad = (dormirMascota[CLAVE_ENERGIA] ?.minus(20)?:0),
-                energia = (dormirMascota[CLAVE_ENERGIA] ?.plus(30)?: 0)
-            )
+        dataStore.edit { prefs ->
+            val hambreActual = prefs[CLAVE_HAMBRE] ?: HAMBRE_INCIAL
+            val felicidadActual = prefs[CLAVE_FELICIDAD] ?: FELICIDAD_INCIAL
+            val energiaActual = prefs[CLAVE_ENERGIA] ?: ENERGIA_INCIAL
+            prefs[CLAVE_HAMBRE] = (hambreActual + 10).coerceIn(0, 100)
+            prefs[CLAVE_FELICIDAD] = (felicidadActual - 20).coerceIn(0, 100)
+            prefs[CLAVE_ENERGIA] = (energiaActual + 30).coerceIn(0, 100)
         }
     }
 

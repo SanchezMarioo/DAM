@@ -1,5 +1,6 @@
 package com.example.mascota_virtual.viewModel
 
+import com.example.mascota_virtual.datos.EstadosEnum
 import com.example.mascota_virtual.utils.ENERGIA_INCIAL
 import com.example.mascota_virtual.utils.FELICIDAD_INCIAL
 import com.example.mascota_virtual.utils.HAMBRE_INCIAL
@@ -18,5 +19,13 @@ data class MascotaUIState(
         (hambre.toFloat() / OBJETIVO).coerceIn(0f, 1f)
     val progesoEnergia : Float get() =
         (energia.toFloat() / OBJETIVO).coerceIn(0f,1f)
+    val estado : EstadosEnum
+        get() = when {
+            energia  < 20 -> EstadosEnum.Cansado
+            hambre >= 80 -> EstadosEnum.Hambriento
+            felicidad < 40 -> EstadosEnum.Triste
+            felicidad >= 70 -> EstadosEnum.Contento
+            else -> EstadosEnum.Tranquilo
+        }
 
 }

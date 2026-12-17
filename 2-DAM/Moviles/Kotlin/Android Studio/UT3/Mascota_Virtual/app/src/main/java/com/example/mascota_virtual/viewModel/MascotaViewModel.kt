@@ -19,7 +19,7 @@ class MascotaViewModel(
             initialValue = MascotaUIState()
         )
     fun puedeDormir() : Boolean{
-        if(uiState.value.energia < 100) return false
+        if(uiState.value.energia > 100) return false
         viewModelScope.launch {
             mascota.dormir()
         }
@@ -39,5 +39,6 @@ class MascotaViewModel(
         }
         return true
     }
+
 
 }
