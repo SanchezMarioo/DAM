@@ -12,7 +12,9 @@ import androidx.lifecycle.viewmodel.viewModelFactory
 import com.example.hucha.datos.HuchaDataStore
 import com.example.hucha.pantallas.PantallaPrincipal
 import com.example.hucha.ui.theme.HuchaVirtualTheme
+import com.example.hucha.utils.CANTIDADES_OBJETIVO
 import com.example.hucha.viewmodel.AhorroViewModel
+import com.example.hucha.viewmodel.CANTIDAD_RETIRADA
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -30,7 +32,11 @@ class MainActivity : ComponentActivity() {
                     }
                 )
                 val estado by vm.uiState.collectAsStateWithLifecycle()
-                PantallaPrincipal(estado)
+                PantallaPrincipal(estado, vm::ingresarDinero, { vm.cambiarObjetivoAhorro(
+                    it
+                ) }, {vm.retirarDinero(
+                    CANTIDAD_RETIRADA
+                )}, vm::limpiarHucha)
             }
         }
     }

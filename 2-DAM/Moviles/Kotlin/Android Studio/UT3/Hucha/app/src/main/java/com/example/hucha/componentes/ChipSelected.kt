@@ -8,9 +8,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.unit.dp
 
 @Composable
-fun ChipSelector(objetivo: Double, listaObjetivo: Array<Double>, alCambiar: (Double) -> Unit) {
+fun ChipSelector(objetivo: Int, listaObjetivo: Array<Int>, alCambiar: (Int) -> Unit) {
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        listaObjetivo.forEach { it: Double ->
+        listaObjetivo.forEach { it: Int ->
             FilterChip(
                 selected = objetivo == it,
                 onClick = { alCambiar(it) },

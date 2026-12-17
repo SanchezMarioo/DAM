@@ -1,5 +1,6 @@
 package com.example.hucha.pantallas
 
+import android.util.Log.i
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -28,7 +29,11 @@ import com.example.hucha.viewmodel.HuchaUiState
 
 @Composable
 fun PantallaPrincipal(
-    viewModel: HuchaUiState
+    viewModel: HuchaUiState,
+    onIngresarDinero: (Int) -> Unit,
+    onCambiarObjetivo: (Int) -> Unit,
+    onRetirarDinero: () -> Unit,
+    onLimpiarHucha: () -> Unit
 ) {
 
     Column(
@@ -44,21 +49,21 @@ fun PantallaPrincipal(
         ChipSelector(
             objetivo = viewModel.objetivo,
             listaObjetivo = CANTIDADES_OBJETIVO,
-            alCambiar = { viewModel.cambiarObjetivoAhorro(it) }
+            alCambiar = { onCambiarObjetivo(it) }
         )
         Text("Ingresar dinero: ", fontSize = 14.sp)
-        BotonesIngresar(alIngresar = { viewModel.ingresarDinero(it) })
+        BotonesIngresar(alIngresar = { onIngresarDinero(it.toInt()) })
         OutlinedButton(
-            onClick = { viewModel.retirarDinero(RETIRADA) },
+            onClick = { onRetirarDinero() },
             modifier = Modifier.fillMaxWidth(),
             shape = RoundedCornerShape(24.dp),
             border = BorderStroke(width = 1.dp, color = Color.Black),
-            enabled = estado.dineroAhorrado >= RETIRADA
+            enabled = viewModel.dineroRestante >= RETIRADA
         ) {
             Text("Retirar $RETIRADA€", color = VerdeOscuro, fontWeight = FontWeight.Bold, fontSize = 14.sp)
         }
         OutlinedButton(
-            onClick = { viewModel.limpiarHucha() },
+            onClick = { onLimpiarHucha },
             modifier = Modifier.fillMaxWidth()
         ) {
             Text("Vaciar Hucha", color = Color.Red, fontWeight = FontWeight.Bold, fontSize = 14.sp)

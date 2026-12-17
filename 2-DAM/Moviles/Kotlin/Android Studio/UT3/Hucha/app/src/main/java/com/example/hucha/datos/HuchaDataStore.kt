@@ -54,10 +54,10 @@ class HuchaDataStore(context: Context){
             }
         }
     }
-    suspend fun cambiarObjetivo(objetivo : Double){
+    suspend fun cambiarObjetivo(objetivo : Int){
         if (objetivo in CANTIDADES_OBJETIVO){
             dataStore.edit { preferencias ->
-                preferencias[CLAVE_OBJETIVO] = objetivo.toInt()
+                preferencias[CLAVE_OBJETIVO] = objetivo
             }
         }
     }

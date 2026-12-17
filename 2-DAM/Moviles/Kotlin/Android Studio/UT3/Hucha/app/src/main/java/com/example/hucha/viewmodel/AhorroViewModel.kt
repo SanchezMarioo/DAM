@@ -3,12 +3,9 @@ package com.example.hucha.viewmodel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.hucha.datos.HuchaDataStore
-import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.stateIn
-import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 
@@ -31,14 +28,14 @@ class AhorroViewModel(
 
     }
 
-    fun cambiarObjetivoAhorro(objetivo: Double) {
+    fun cambiarObjetivoAhorro(objetivo: Int) {
         viewModelScope.launch {
             almacen.cambiarObjetivo(objetivo)
         }
 
     }
 
-    fun retirarDinero(dinero: Double) {
+    fun retirarDinero(dinero: Int) {
        viewModelScope.launch {
            almacen.vaciarHucha()
        }
