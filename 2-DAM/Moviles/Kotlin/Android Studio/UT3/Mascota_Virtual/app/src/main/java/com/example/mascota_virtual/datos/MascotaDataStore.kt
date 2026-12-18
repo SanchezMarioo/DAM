@@ -3,6 +3,7 @@ package com.example.mascota_virtual.datos
 import android.content.Context
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.intPreferencesKey
+import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import com.example.mascota_virtual.utils.ENERGIA_INCIAL
 import com.example.mascota_virtual.utils.FELICIDAD_INCIAL
@@ -20,7 +21,7 @@ class MascotaDataStore(context: Context) {
     private val CLAVE_HAMBRE = intPreferencesKey("hambre")
     private val CLAVE_FELICIDAD = intPreferencesKey("felicidad")
     private val CLAVE_ENERGIA = intPreferencesKey("energia")
-    private val CLAVE_NOMBRE = intPreferencesKey("nombre")
+    private val CLAVE_NOMBRE = stringPreferencesKey("nombre")
     val mascotaDatos: Flow<MascotaUIState> = dataStore.data.map {datos ->
         MascotaUIState(
             hambre = datos[CLAVE_HAMBRE] ?: HAMBRE_INCIAL,
@@ -56,6 +57,11 @@ class MascotaDataStore(context: Context) {
             prefs[CLAVE_HAMBRE] = (hambreActual + 10).coerceIn(0, 100)
             prefs[CLAVE_FELICIDAD] = (felicidadActual - 20).coerceIn(0, 100)
             prefs[CLAVE_ENERGIA] = (energiaActual + 30).coerceIn(0, 100)
+        }
+    }
+    suspend fun cambiarNombre(nombre : String){
+        dataStore.edit { prefers->
+            prefers[CLAVE_NOMBRE] = nombre
         }
     }
 

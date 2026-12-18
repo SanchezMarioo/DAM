@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.painterResource
 import com.example.mascota_virtual.viewModel.MascotaViewModel
@@ -29,17 +30,19 @@ fun PantallaPrincipal(
     viewModel: MascotaViewModel,
     onComer: () -> Boolean,
     onJugar: () -> Boolean,
-    onDormir: () -> Boolean
+    onDormir: () -> Boolean,
+    onCambiarNombre : (String) -> Unit
 ) {
     val uiState by viewModel.uiState.collectAsState()
     Column(Modifier.fillMaxSize().padding(12.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterVertically),
         horizontalAlignment = Alignment.CenterHorizontally) {
-        Text("Mi mascota")
+        Text(uiState.nombre)
         Image(
             painter = painterResource(viewModel.uiState.collectAsState().value.estado.imagen),
             null
         )
+        Text(uiState.estado.mensaje)
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly){
             Text("Hambre")
             Text("${uiState.hambre}")
@@ -82,10 +85,11 @@ fun PantallaPrincipal(
         OutlinedButton(
             onClick = { onDormir() },
             modifier = Modifier.fillMaxWidth(),
-            enabled = uiState.energia < 10
+            enabled = uiState.energia < 100
         ) {
             Text("Dormir",fontWeight = FontWeight.Bold, fontSize = 14.sp)
         }
+        TextField(value = uiState.nombre, onValueChange = onCambiarNombre)
 
     }
 

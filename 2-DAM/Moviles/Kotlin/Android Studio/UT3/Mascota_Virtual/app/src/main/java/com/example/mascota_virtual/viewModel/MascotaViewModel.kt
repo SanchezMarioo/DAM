@@ -39,6 +39,11 @@ class MascotaViewModel(
         }
         return true
     }
+    fun cambiarNombre(nombre : String = ""){
+        viewModelScope.launch {
+            mascota.cambiarNombre(nombre)
+        }
+    }
 
 
 }

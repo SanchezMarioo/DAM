@@ -37,7 +37,7 @@ class MainActivity : ComponentActivity() {
                         }
                     )
                 val estado by vm.uiState.collectAsStateWithLifecycle()
-                PantallaPrincipal(vm, vm::puedeComer,vm::puedeJugar, vm::puedeDormir)
+                PantallaPrincipal(vm, vm::puedeComer,vm::puedeJugar, vm::puedeDormir) { vm.cambiarNombre(it) }
             }
         }
     }

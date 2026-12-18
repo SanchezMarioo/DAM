@@ -45,23 +45,24 @@ public class EnciendeLaBombilla extends javax.swing.JFrame {
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(jToggleButton1)
-                .addGap(144, 144, 144))
             .addGroup(layout.createSequentialGroup()
-                .addGap(174, 174, 174)
-                .addComponent(imgBombilla)
-                .addContainerGap(77, Short.MAX_VALUE))
+                .addContainerGap(138, Short.MAX_VALUE)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                        .addComponent(jToggleButton1)
+                        .addGap(144, 144, 144))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                        .addComponent(imgBombilla)
+                        .addGap(113, 113, 113))))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addGap(117, 117, 117)
                 .addComponent(jToggleButton1)
-                .addGap(59, 59, 59)
-                .addComponent(imgBombilla)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addGap(18, 18, 18)
+                .addComponent(imgBombilla, javax.swing.GroupLayout.PREFERRED_SIZE, 149, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(47, Short.MAX_VALUE))
         );
 
         pack();
@@ -70,10 +71,10 @@ public class EnciendeLaBombilla extends javax.swing.JFrame {
     private void jToggleButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jToggleButton1ActionPerformed
         // TODO add your handling code here:
         if (!jToggleButton1.isSelected()) {
-            imgBombilla.setIcon(new ImageIcon(getClass().getResource("../img/bombilla_apagada.jpg")));
+            imgBombilla.setIcon(new ImageIcon(getClass().getResource("imagenes/bombilla_a.png")));
 
         } else {
-            imgBombilla.setIcon(new javax.swing.ImageIcon(getClass().getResource("../img/bombilla.png")));
+            imgBombilla.setIcon(new javax.swing.ImageIcon(getClass().getResource("imagenes/bombilla_encendida.png")));
         }
     }//GEN-LAST:event_jToggleButton1ActionPerformed
 
